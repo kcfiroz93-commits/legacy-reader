@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { Moon, Sun, X, Type, ChevronLeft, ChevronRight, Smartphone, Download, ExternalLink, ArrowLeft, BookOpen, User, Maximize, Minimize, Search, Clock, MessageSquare, Star, Play, Pause, SkipForward, SkipBack, Volume2, Table, Headphones, Gauge, Lock, Filter, Disc, Mic2, RotateCcw, RotateCw, VolumeX, FileText, AlertTriangle, CheckCircle, Share2, HardDrive } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 
 // --- IMPORTS FROM YOUR EXTERNAL FILES ---
 import { translations, DEDICATIONS_CONTENT } from './translations';
@@ -1288,6 +1289,7 @@ export default function TheLegacyReader() {
         @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
         @keyframes slide-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
       `}</style>
+      <Analytics />
     </>
   );
 }
