@@ -347,7 +347,7 @@ const LandingPortal = ({ onEnterSeries, onEnterProfile, onEnterAudio, onEnterRev
         <p className="text-sm md:text-lg font-mono tracking-widest text-stone-300 uppercase opacity-90">{t.subtitle}</p>
         <div className="w-24 h-1 bg-gradient-to-r from-transparent via-amber-600 to-transparent mx-auto rounded-full mt-6 opacity-80"></div>
         <p className="max-w-2xl mx-auto px-4 text-xs md:text-sm text-stone-400 leading-relaxed">
-          Archive reader edition. For the canonical free public library and PDF downloads, visit{' '}
+          Archive reader edition of <strong>The Legacy OS</strong> (flagship book of the eight-book Legacy Collection; publisher of record: Shahana Heritage LLP). For the canonical free public library and PDF downloads, visit{' '}
           <a href="https://www.shahanaheritage.com/read/the-legacy-os/" className="text-amber-400 underline underline-offset-4 hover:text-amber-200">Shahana Heritage</a>
           {' '}·{' '}
           <a href="https://author.kc-capitals.com/" className="text-stone-300 underline underline-offset-4 hover:text-white">Author site</a>.
@@ -548,7 +548,7 @@ const LibraryGrid = ({ onSelectBook, onBack, progressData, onShowIndex, t, onUnl
     <div className="max-w-6xl w-full mx-auto mt-20 space-y-16 md:space-y-20 pb-20">
       <div className="text-center space-y-2 mb-12">
         <h2 className="text-2xl sm:text-3xl font-serif text-amber-600">The Legacy OS</h2>
-        <p className="text-xs font-mono text-stone-400 uppercase tracking-wider">Master Map · Chapters 1–12 · Formal public launch: 1 January 2027</p>
+        <p className="text-xs font-mono text-stone-400 uppercase tracking-wider">Flagship of the 8-book Legacy Collection · Master Map &amp; Chapters 1–12 · 1 January 2027 marks the formal public launch</p>
       </div>
       
       {SECTIONS.map((section) => {
