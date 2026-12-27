@@ -9,10 +9,10 @@ export default function About() {
           "@type": "Person",
           "name": "Advocate Firoz KC",
           "alternateName": ["Firoz KC"],
-          "jobTitle": "Legacy Architect",
-          "description": "Author, Lawyer, and System Designer. Creator of The Legacy OS – a life operating system for generational architecture.",
-          "url": "https://legacy.kc-capitals.com",
-          "image": "https://legacy.kc-capitals.com/og-image.jpg",
+          "jobTitle": "Author and Advocate",
+          "description": "Advocate, entrepreneur and author of The Legacy OS — 10% Destiny. 90% Creation.",
+          "url": "https://author.kc-capitals.com/",
+          "image": "https://author.kc-capitals.com/firoz-kc.webp",
           "worksFor": {
             "@type": "Organization",
             "name": "KC Capitals"
@@ -32,7 +32,7 @@ export default function About() {
       <main className="min-h-screen bg-zinc-950 text-zinc-100 px-6 py-16 max-w-4xl mx-auto">
 
         <h1 className="text-4xl font-bold">Advocate Firoz KC</h1>
-        <p className="text-zinc-400 mt-2">The World’s First Legacy Architect</p>
+        <p className="text-zinc-400 mt-2">Author · Advocate · Entrepreneur — 10% Destiny. 90% Creation.</p>
 
         <p className="mt-6 text-lg text-zinc-300">
           I build operating systems for life — structured philosophies that transform emotional survival into intentional, generational architecture.
@@ -44,7 +44,7 @@ export default function About() {
 
         <h2 className="mt-10 text-2xl font-semibold">Strategic Identity</h2>
         <ul className="mt-3 space-y-2 text-zinc-300">
-          <li>• Legacy Architect</li>
+          <li>• The Legacy Architect (work descriptor)</li>
           <li>• Author & System Designer</li>
           <li>• Lawyer</li>
           <li>• Founder — The Legacy OS</li>

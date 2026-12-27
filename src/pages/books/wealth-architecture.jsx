@@ -15,8 +15,8 @@ export default function WealthArchitecture() {
           "bookFormat": "EBook",
           "genre": "Wealth Management",
           "inLanguage": "en",
-          "description": "A structured multi-tier money operating system integrating family offices, asset protection, governance and long-term wealth compounding.",
-          "url": "https://legacy.kc-capitals.com/books/wealth-architecture"
+          "description": "Forthcoming writing exploring personal finance systems, family stewardship and long-term governance.",
+          "url": "https://www.shahanaheritage.com/books/"
         })
       }} />
 
@@ -33,9 +33,9 @@ export default function WealthArchitecture() {
 
         <ul className="mt-3 space-y-2 text-zinc-300">
           <li>• Asset vs cashflow strategy</li>
-          <li>• KC Capitals family-office structure</li>
-          <li>• Real-estate and tokenization synergy</li>
-          <li>• Risk layers and governance</li>
+          <li>• Family stewardship principles</li>
+          <li>• Governance and risk awareness</li>
+          <li>• Status: forthcoming / in preparation</li>
         </ul>
 
       </main>

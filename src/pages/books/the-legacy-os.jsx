@@ -15,8 +15,8 @@ export default function LegacyOSBook() {
           "inLanguage": ["en", "ml"],
           "genre": "Self-development",
           "bookFormat": "EBook",
-          "description": "The Legacy OS is a structured life operating system consisting of 12 micro books that transform emotional survival into generational design.",
-          "url": "https://legacy.kc-capitals.com/books/the-legacy-os"
+          "description": "The Legacy OS by Advocate Firoz KC — Master Map and Chapters 1–12 on personal rebuilding, family governance and generational continuity.",
+          "url": "https://www.shahanaheritage.com/books/the-legacy-os/"
         })
       }} />
 
@@ -30,10 +30,10 @@ export default function LegacyOSBook() {
         </p>
 
         <ul className="mt-6 space-y-2 text-zinc-300">
-          <li>• 12 Micro Books</li>
-          <li>• Monthly releases</li>
-          <li>• English & Malayalam</li>
-          <li>• eBook + Audiobook</li>
+          <li>• Master Map + Chapters 1–12</li>
+          <li>• Canonical free reading edition at shahanaheritage.com</li>
+          <li>• Formal public launch: 1 January 2027</li>
+          <li>• Malayalam editions and audiobooks: strategic objectives</li>
         </ul>
 
         <h2 className="mt-10 text-2xl font-semibold">Core Modules</h2>

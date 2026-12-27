@@ -3,7 +3,7 @@
 export const translations = {
   en: {
     title: "EXPLORE THE LEGACY E-BOOK SERIES",
-    subtitle: "From the world's first LEGACY ARCHITECT",
+    subtitle: "Advocate Firoz KC — 10% Destiny. 90% Creation.",
     enterLib: "ENTER LIBRARY",
     architect: "THE LEGACY ARCHITECT",
     audio: "AUDIO BOOKS",
@@ -29,7 +29,7 @@ export const translations = {
   },
   ml: {
     title: "ലെഗസി ഇ-ബുക്ക് സീരീസ്", 
-    subtitle: "ലോകത്തിലെ ആദ്യത്തെ ലെഗസി ആർക്കിടെക്റ്റിൽ നിന്ന്",
+    subtitle: "അഡ്വ. ഫിറോസ് കെ.സി. — 10% വിധി. 90% സൃഷ്ടി.",
     enterLib: "ലൈബ്രറി",
     architect: "ആർക്കിടെക്റ്റ്",
     audio: "ഓഡിയോ",

@@ -10,7 +10,7 @@ export default function Home() {
             "@context": "https://schema.org",
             "@type": "WebSite",
             "name": "The Legacy OS",
-            "url": "https://legacy.kc-capitals.com"
+            "url": "https://www.shahanaheritage.com/read/the-legacy-os/"
           }),
         }}
       />
