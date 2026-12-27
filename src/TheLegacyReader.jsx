@@ -14,7 +14,7 @@ import { library } from './library';
    ================================================================================== */
 
 const CONFIG = {
-  author: "ADVOCATE KC FIROZ", 
+  author: "Advocate Firoz KC", 
   logoPath: "/icon-v2.png",   
   lockIconPath: "/icon-v3.png", 
   
@@ -143,7 +143,7 @@ const SystemTour = ({ onClose, t }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center animate-fade-in">
+    <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center animate-fade-in" role="dialog" aria-modal="true" aria-labelledby="system-tour-title" aria-describedby="system-tour-description">
       <div className="absolute inset-0 bg-zinc-950/90 backdrop-blur-sm"></div>
       <div className="relative z-[110] max-w-md w-full bg-zinc-900 border-2 border-amber-600 p-8 shadow-[0_0_50px_rgba(217,119,6,0.2)]">
         <div className="flex items-center justify-between mb-6 border-b border-stone-800 pb-4">
@@ -156,12 +156,12 @@ const SystemTour = ({ onClose, t }) => {
             ))}
           </div>
         </div>
-        <h3 className="text-xl font-serif text-white mb-4 tracking-wide">{currentStep.title}</h3>
-        <p className="text-sm font-mono text-stone-400 leading-relaxed mb-8">{currentStep.content}</p>
+        <h3 id="system-tour-title" className="text-xl font-serif text-white mb-4 tracking-wide">{currentStep.title}</h3>
+        <p id="system-tour-description" className="text-sm font-mono text-stone-400 leading-relaxed mb-8">{currentStep.content}</p>
         <div className="flex justify-between items-center">
-          <button onClick={onClose} className="text-[10px] font-bold text-stone-600 hover:text-stone-400 uppercase tracking-widest">Skip Briefing</button>
+          <button onClick={onClose} className="text-[10px] font-bold text-stone-400 hover:text-stone-200 uppercase tracking-widest">Skip Briefing</button>
           <button onClick={handleNext} className="flex items-center gap-2 px-6 py-3 bg-amber-600 hover:bg-white text-black text-xs font-bold tracking-widest uppercase transition-all">
-            {step === TOUR_STEPS.length - 1 ? "INITIALIZE SYSTEM" : "NEXT PHASE"} <ChevronRight size={14} />
+            {step === TOUR_STEPS.length - 1 ? "EXPLORE THE LIBRARY" : "NEXT STEP"} <ChevronRight size={14} />
           </button>
         </div>
       </div>
@@ -171,23 +171,23 @@ const SystemTour = ({ onClose, t }) => {
 
 // --- NEW UNLOCK MODAL (HONOR SYSTEM) ---
 const UnlockModal = ({ book, onConfirm, onCancel }) => (
-  <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center animate-fade-in bg-zinc-950/95 backdrop-blur-md p-6">
+  <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center animate-fade-in bg-zinc-950/95 backdrop-blur-md p-6" role="dialog" aria-modal="true" aria-labelledby="unlock-modal-title">
     <div className="max-w-md w-full bg-zinc-900 border-2 border-amber-600 p-8 shadow-[0_0_50px_rgba(217,119,6,0.2)] relative">
         <div className="absolute -top-3 -left-3 w-6 h-6 bg-amber-600"></div>
         <div className="absolute -bottom-3 -right-3 w-6 h-6 bg-amber-600"></div>
         
         <div className="flex justify-center mb-6">
-            <div className="w-16 h-16 rounded-full bg-amber-900/20 border border-amber-600 flex items-center justify-center text-amber-500 animate-pulse">
+            <div className="w-16 h-16 rounded-full bg-amber-900/20 border border-amber-600 flex items-center justify-center text-amber-500">
                 <AlertTriangle size={32} />
             </div>
         </div>
 
-        <h3 className="text-xl font-serif text-white mb-2 text-center tracking-wide uppercase">System Alert</h3>
-        <p className="text-[10px] font-mono text-amber-600 text-center mb-6 border-b border-stone-800 pb-4">SECURITY PROTOCOL: SEQUENTIAL ACCESS</p>
+        <h3 id="unlock-modal-title" className="text-xl font-serif text-white mb-2 text-center tracking-wide">Continue in sequence?</h3>
+        <p className="text-[10px] font-mono text-amber-600 text-center mb-6 border-b border-stone-800 pb-4">SUGGESTED ORDER · YOUR PROGRESS STAYS ON THIS DEVICE</p>
         
         <p className="text-sm font-mono text-stone-400 leading-relaxed mb-8 text-center">
-          The Legacy OS is designed to be installed linearly. Jumping ahead creates structural gaps in your understanding.<br/><br/>
-          <strong>Have you completed the previous module?</strong>
+          The Legacy OS is organized sequentially from the Master Map onward. You may still open any chapter whenever you wish.<br/><br/>
+          <strong>Would you like to continue to this chapter?</strong>
         </p>
 
         <div className="flex flex-col gap-3">
@@ -346,30 +346,36 @@ const LandingPortal = ({ onEnterSeries, onEnterProfile, onEnterAudio, onEnterRev
         <h1 className="text-3xl md:text-5xl font-serif text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-500 to-amber-200 tracking-tight leading-tight drop-shadow-[0_0_10px_rgba(217,119,6,0.5)] font-bold">{t.title}</h1>
         <p className="text-sm md:text-lg font-mono tracking-widest text-stone-300 uppercase opacity-90">{t.subtitle}</p>
         <div className="w-24 h-1 bg-gradient-to-r from-transparent via-amber-600 to-transparent mx-auto rounded-full mt-6 opacity-80"></div>
+        <p className="max-w-2xl mx-auto px-4 text-xs md:text-sm text-stone-400 leading-relaxed">
+          Archive reader edition. For the canonical free public library and PDF downloads, visit{' '}
+          <a href="https://www.shahanaheritage.com/read/the-legacy-os/" className="text-amber-400 underline underline-offset-4 hover:text-amber-200">Shahana Heritage</a>
+          {' '}·{' '}
+          <a href="https://author.kc-capitals.com/" className="text-stone-300 underline underline-offset-4 hover:text-white">Author site</a>.
+        </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 w-full max-w-6xl px-4 mt-4">
         <AnimatedCard>
-            <div onClick={onEnterSeries} className="tour-library group relative cursor-pointer w-full aspect-[3/4] bg-zinc-900 border border-stone-800/50 hover:border-amber-500/50 transition-all duration-500 rounded-lg overflow-hidden shadow-2xl hover:shadow-[0_0_30px_rgba(217,119,6,0.15)] hover:-translate-y-2">
-            <img src={CONFIG.seriesCover} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent flex items-end justify-center pb-8"><span className="font-mono text-[10px] font-bold tracking-[0.2em] text-white bg-amber-600/90 group-hover:bg-amber-500 text-black px-4 py-2 rounded-full shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-all">{t.enterLib}</span></div>
+            <div role="button" tabIndex={0} aria-label={t.enterLib} onClick={onEnterSeries} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onEnterSeries(); } }} className="tour-library group relative cursor-pointer w-full aspect-[3/4] bg-zinc-900 border border-stone-800/50 hover:border-amber-500/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-500 transition-all duration-500 rounded-lg overflow-hidden shadow-2xl hover:shadow-[0_0_30px_rgba(217,119,6,0.15)] hover:-translate-y-2">
+            <img src={CONFIG.seriesCover} alt="The Legacy OS series cover" className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent flex items-end justify-center pb-8"><span className="font-mono text-[10px] font-bold tracking-[0.2em] bg-amber-600/90 group-hover:bg-amber-500 text-black px-4 py-2 rounded-full shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-all">{t.enterLib}</span></div>
             </div>
         </AnimatedCard>
         <AnimatedCard delay={200}>
-            <div onClick={onEnterProfile} className="tour-profile group relative cursor-pointer w-full aspect-[3/4] bg-zinc-900 border border-stone-800/50 hover:border-amber-500/50 transition-all duration-500 rounded-lg overflow-hidden shadow-2xl hover:shadow-[0_0_30px_rgba(217,119,6,0.15)] hover:-translate-y-2">
-            <img src={CONFIG.profileCover} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" onError={(e) => { e.target.style.display='none'; e.target.parentNode.className += " flex items-center justify-center"; e.target.parentNode.innerHTML += `<div class="text-center p-4"><div class="text-2xl mb-2 text-stone-600">👤</div><div class="text-xs text-stone-500">Upload cover1.png</div></div>`; }} />
+            <div role="button" tabIndex={0} aria-label={t.architect} onClick={onEnterProfile} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onEnterProfile(); } }} className="tour-profile group relative cursor-pointer w-full aspect-[3/4] bg-zinc-900 border border-stone-800/50 hover:border-amber-500/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-500 transition-all duration-500 rounded-lg overflow-hidden shadow-2xl hover:shadow-[0_0_30px_rgba(217,119,6,0.15)] hover:-translate-y-2">
+            <img src={CONFIG.profileCover} alt="Advocate Firoz KC author profile" className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" onError={(e) => { e.target.style.display='none'; }} />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent flex items-end justify-center pb-8"><span className="font-mono text-[10px] font-bold tracking-[0.2em] text-white bg-stone-800/90 group-hover:bg-white group-hover:text-black px-4 py-2 rounded-full shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-all">{t.architect}</span></div>
             </div>
         </AnimatedCard>
         <AnimatedCard delay={400}>
-            <div onClick={onEnterAudio} className="tour-audio group relative cursor-pointer w-full aspect-[3/4] bg-zinc-900 border border-stone-800/50 hover:border-amber-500/50 transition-all duration-500 rounded-lg overflow-hidden shadow-2xl hover:shadow-[0_0_30px_rgba(217,119,6,0.15)] hover:-translate-y-2">
-            <img src={CONFIG.audioCover} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" onError={(e) => { e.target.style.display='none'; e.target.parentNode.className += " flex items-center justify-center bg-zinc-900"; e.target.parentNode.innerHTML += `<div class="text-center p-4"><div class="text-2xl mb-2 text-stone-600">🎙️</div><div class="text-xs text-stone-500">Upload cover-audio.png</div></div>`; }} />
+            <div role="button" tabIndex={0} aria-label={t.audio} onClick={onEnterAudio} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onEnterAudio(); } }} className="tour-audio group relative cursor-pointer w-full aspect-[3/4] bg-zinc-900 border border-stone-800/50 hover:border-amber-500/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-500 transition-all duration-500 rounded-lg overflow-hidden shadow-2xl hover:shadow-[0_0_30px_rgba(217,119,6,0.15)] hover:-translate-y-2">
+            <img src={CONFIG.audioCover} alt="Audio editions" className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" onError={(e) => { e.target.style.display='none'; }} />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent flex items-end justify-center pb-8"><span className="font-mono text-[10px] font-bold tracking-[0.2em] text-white bg-stone-800/90 group-hover:bg-amber-600 px-4 py-2 rounded-full shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-all">{t.audio}</span></div>
             </div>
         </AnimatedCard>
         <AnimatedCard delay={600}>
-            <div onClick={onEnterReviews} className="group relative cursor-pointer w-full aspect-[3/4] bg-zinc-900 border border-stone-800/50 hover:border-amber-500/50 transition-all duration-500 rounded-lg overflow-hidden shadow-2xl hover:shadow-[0_0_30px_rgba(217,119,6,0.15)] hover:-translate-y-2">
-            <img src={CONFIG.reviewsCover} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" onError={(e) => { e.target.style.display='none'; e.target.parentNode.className += " flex items-center justify-center bg-zinc-900"; e.target.parentNode.innerHTML += `<div class="text-center p-4"><div class="text-2xl mb-2 text-stone-600">★</div><div class="text-xs text-stone-500">Upload cover-reviews.png</div></div>`; }} />
+            <div role="button" tabIndex={0} aria-label={t.reviews} onClick={onEnterReviews} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onEnterReviews(); } }} className="group relative cursor-pointer w-full aspect-[3/4] bg-zinc-900 border border-stone-800/50 hover:border-amber-500/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-500 transition-all duration-500 rounded-lg overflow-hidden shadow-2xl hover:shadow-[0_0_30px_rgba(217,119,6,0.15)] hover:-translate-y-2">
+            <img src={CONFIG.reviewsCover} alt="Reader notes and reviews" className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" onError={(e) => { e.target.style.display='none'; }} />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent flex items-end justify-center pb-8"><span className="font-mono text-[10px] font-bold tracking-[0.2em] text-white bg-stone-800/90 group-hover:bg-amber-600 px-4 py-2 rounded-full shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-all">{t.reviews}</span></div>
             </div>
         </AnimatedCard>
@@ -526,23 +532,23 @@ const ReviewsView = ({ onBack, onReviewClick }) => {
 // --- LIBRARY GRID WITH LOCKING LOGIC (UPDATED FOR HONOR SYSTEM & LITE MASKING) ---
 
 const LibraryGrid = ({ onSelectBook, onBack, progressData, onShowIndex, t, onUnlockRequest }) => (
-  <div className="min-h-screen bg-zinc-950 text-stone-300 p-6 md:p-12 animate-fade-in">
-    <div className="fixed top-6 left-6 z-50 flex gap-4">
-        <button onClick={onBack} className="flex items-center space-x-2 text-stone-500 hover:text-amber-500 transition-colors bg-black/50 px-4 py-2 rounded-full backdrop-blur-md border border-white/5">
-            <ArrowLeft size={16} /> <span className="text-xs font-mono tracking-widest">{t.home}</span>
+  <div className="min-h-screen w-full overflow-x-hidden bg-zinc-950 text-stone-300 p-4 sm:p-6 md:p-12 animate-fade-in">
+    <div className="fixed top-4 left-4 sm:top-6 sm:left-6 z-50 flex gap-2">
+        <button onClick={onBack} className="flex items-center space-x-2 text-stone-400 hover:text-amber-500 transition-colors bg-black/70 px-3 sm:px-4 py-2 rounded-full backdrop-blur-md border border-white/10">
+            <ArrowLeft size={16} /> <span className="text-xs font-mono tracking-wider sm:tracking-widest">{t.home}</span>
         </button>
     </div>
     
-    <div className="fixed top-6 right-6 z-50">
-        <button onClick={onShowIndex} className="flex items-center space-x-2 text-amber-500 hover:text-white transition-colors bg-amber-900/20 hover:bg-amber-900/40 px-4 py-2 rounded-full backdrop-blur-md border border-amber-500/20">
-            <Table size={16} /> <span className="text-xs font-mono tracking-widest">{t.index}</span>
+    <div className="fixed top-4 right-4 sm:top-6 sm:right-6 z-50">
+        <button onClick={onShowIndex} className="flex items-center space-x-2 text-amber-500 hover:text-white transition-colors bg-amber-900/30 hover:bg-amber-900/50 px-3 sm:px-4 py-2 rounded-full backdrop-blur-md border border-amber-500/30">
+            <Table size={16} /> <span className="text-xs font-mono tracking-wider sm:tracking-widest">{t.index}</span>
         </button>
     </div>
 
-    <div className="max-w-6xl mx-auto mt-20 space-y-20 pb-20">
-      <div className="text-center space-y-2 mb-16">
-        <h2 className="text-3xl font-serif text-amber-600">The Legacy Series</h2>
-        <p className="text-xs font-mono text-stone-500 uppercase tracking-widest">SYSTEM ARCHITECTURE</p>
+    <div className="max-w-6xl w-full mx-auto mt-20 space-y-16 md:space-y-20 pb-20">
+      <div className="text-center space-y-2 mb-12">
+        <h2 className="text-2xl sm:text-3xl font-serif text-amber-600">The Legacy OS</h2>
+        <p className="text-xs font-mono text-stone-400 uppercase tracking-wider">Master Map · Chapters 1–12 · Formal public launch: 1 January 2027</p>
       </div>
       
       {SECTIONS.map((section) => {
@@ -550,14 +556,14 @@ const LibraryGrid = ({ onSelectBook, onBack, progressData, onShowIndex, t, onUnl
         if (sectionBooks.length === 0) return null;
 
         return (
-            <div key={section.id} className="space-y-6">
-                <div className="flex items-center gap-4">
-                    <div className="h-px bg-stone-800 flex-grow"></div>
-                    <h3 className="text-lg font-serif text-stone-400 uppercase tracking-widest">{section.title}</h3>
-                    <div className="h-px bg-stone-800 flex-grow"></div>
+            <div key={section.id} className="space-y-6 w-full min-w-0">
+                <div className="flex items-center gap-3 sm:gap-4 w-full min-w-0">
+                    <div className="h-px bg-stone-800 flex-grow min-w-0"></div>
+                    <h3 className="text-sm sm:text-lg font-serif text-stone-400 uppercase tracking-wider text-center break-words max-w-[75%]">{section.title}</h3>
+                    <div className="h-px bg-stone-800 flex-grow min-w-0"></div>
                 </div>
                 
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <div className="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8 w-full">
                     {sectionBooks.map((book) => {
                         // NEW LOGIC: Book 0 is open. Others need manual unlock or progress.
                         const bookProgress = progressData[book.id] || { current: 0, total: 1, status: 'locked' };
@@ -571,7 +577,7 @@ const LibraryGrid = ({ onSelectBook, onBack, progressData, onShowIndex, t, onUnl
                             <button 
                                 key={book.id} 
                                 onClick={() => isUnlocked ? onSelectBook(book) : onUnlockRequest(book)} 
-                                className={`group flex flex-col text-left space-y-3 relative`}
+                                className={`group flex flex-col text-left space-y-3 relative w-full min-w-0`}
                             >
                                 <div className={`aspect-[2/3] w-full bg-zinc-900 border rounded-sm relative overflow-hidden transition-all shadow-lg ${isUnlocked ? 'border-stone-800 group-hover:border-amber-600/50 group-hover:shadow-amber-900/10' : 'border-stone-900'}`}>
                                     
@@ -616,8 +622,9 @@ const LibraryGrid = ({ onSelectBook, onBack, progressData, onShowIndex, t, onUnl
                                             {book.title}
                                         </h3>
                                     </div>
-                                    <p className="text-[10px] text-stone-500 uppercase tracking-wider mt-1 line-clamp-1">{book.subtitle}</p>
-                                    {!isUnlocked && <p className="text-[9px] text-amber-700 font-mono mt-2 flex items-center gap-1"><Lock size={10} /> ACCESS RESTRICTED</p>}
+                                    <p className="text-[10px] text-stone-400 uppercase tracking-wider mt-1 line-clamp-1">{book.subtitle}</p>
+                                    {book.releaseDate && <p className="text-[10px] text-stone-500 mt-1">{book.releaseDate}</p>}
+                                    {!isUnlocked && <p className="text-[9px] text-amber-600 font-mono mt-1 flex items-center gap-1"><Lock size={10} /> RECOMMENDED ORDER</p>}
                                 </div>
                             </button>
                         );
@@ -897,6 +904,16 @@ const ReaderView = ({ bookData, onBack, initialProgress, onProgressUpdate, langu
   useEffect(() => {
     async function loadContent() {
       setLoading(true);
+      if (bookData.id === 13) {
+        setChapters([{
+          id: 1,
+          title: "The Legacy OS — Digital Library Edition",
+          subtitle: "Formal public launch: 1 January 2027",
+          content: `<p>The canonical full reading edition and free PDF download of <strong>The Legacy OS</strong> are hosted at Shahana Heritage. No account or payment is required.</p><p class="mt-6"><a href="https://www.shahanaheritage.com/read/the-legacy-os/" class="inline-block px-5 py-3 rounded-full bg-amber-600 text-black font-sans text-xs font-bold uppercase tracking-wider">Open Canonical Edition at Shahana Heritage ↗</a></p>`
+        }]);
+        setLoading(false);
+        return;
+      }
       try {
         const baseName = `/book-${bookData.id}`;
         const targetFile = `${baseName}-${language}.md`;
@@ -904,7 +921,7 @@ const ReaderView = ({ bookData, onBack, initialProgress, onProgressUpdate, langu
         
         if (!response.ok) {
              response = await fetch(`${baseName}-en.md?t=${Date.now()}`);
-             if(!response.ok) response = await fetch(`${bookData.file}?t=${Date.now()}`);
+             if (!response.ok && bookData.file) response = await fetch(`${bookData.file}?t=${Date.now()}`);
         }
 
         if (!response.ok) throw new Error("File not found");
