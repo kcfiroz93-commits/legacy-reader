@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://legacy.kc-capitals.com/sitemap.xml
+# Canonical public library for The Legacy OS is Shahana Heritage.
+Sitemap: https://www.shahanaheritage.com/sitemap.xml
